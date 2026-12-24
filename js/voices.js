@@ -9,7 +9,7 @@
   const PLUG = '<rect class="v-boot" x="-38" y="-9" width="18" height="18" rx="4"/><rect x="-23" y="-10" width="28" height="20" rx="3" fill="#f7faf9" stroke="#8fa39b"/><path d="M-9 -6h11M-9 -2h11M-9 2h11M-9 6h11" stroke="#c79a3a" stroke-width="1.500"/>';
   const svg = make('svg', { 'aria-hidden': 'true' }, box);
   const fills = make('g', {}, svg), wires = make('g', {}, svg), ports = make('g', {}, svg), plugs = make('g', {}, svg);
-  const hub = make('rect', { rx: 8, fill: '#0b3d2f' }, fills);
+  const hub = make('rect', { rx: 8, class: 'v-hub' }, fills);
   const port = () => { const g = make('g', {}, ports); g.innerHTML = PORT; return { g, led: make('rect', { class: 'v-led', width: 16, height: 6, rx: 2, x: -8, y: -28 }, g) }; };
   const items = [...box.querySelectorAll('.bubble')].map((el) => {
     const style = `--cable:var(--${el.dataset.cable})`, g = make('g', { style }, wires);

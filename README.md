@@ -30,6 +30,7 @@ Plain HTML, CSS and JavaScript. There is no build step: open `index.html` to vie
 | Preview videos and covers | `video/` and `js/video.js` |
 | Resume request form | `resume.html` and `js/request.js` |
 | Colors and layout | `css/style.css` |
+| Light and dark mode | `js/theme.js` and `css/style.css` |
 | Design rules | `DESIGN.md` |
 
 ## Publish

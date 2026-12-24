@@ -34,6 +34,7 @@ The page shows that with a cable. Plug it in and see the result.
 
 - Green is the link light on a network port: the connection works. Amber is the activity light. Red is not used, because in IT it means danger.
 - Orange, blue, green and brown are the four wire pairs in an Ethernet cable. Use them only for cables.
+- Light and dark mode: the switch is on the left of the name in the header, on every page. A first visit follows the device, then the choice is kept in the browser. See `js/theme.js` and the `data-mode=dark` colors in `css/style.css`. Use `--ink` only for text, and `--dark` for surfaces that are dark in both modes. Keep text contrast at 4.5 to 1 or more in both.
 - XenoTech products keep their own black, white and red theme. This site is about Owen, so it does not use it.
 
 # Rules
