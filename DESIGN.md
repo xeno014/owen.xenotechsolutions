@@ -39,6 +39,7 @@ The page shows that with a cable. Plug it in and see the result.
 # Rules
 
 - Cables are the only decoration. They plug in on the loading screen, move in the opening, and zigzag down the patch panels in straight steps: across, down the middle, across between sections. The next section appears only when its cable is connected. On the way up the cable pulls out and the section goes off. See `js/lan.js`.
+- First page: heading, goal, short introduction, the small patch board, then the two buttons. Owen stands on the right. On phones he stands behind the board.
 - Keep the main page for projects and services. About and Resume have their own pages.
 - Say the status in words beside every light. Never rely on color alone.
 - Use sentence case, short words and real facts. Label every demo as a sample.

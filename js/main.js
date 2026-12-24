@@ -17,13 +17,13 @@ const spot = (el) => {
   return { x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2 };
 };
 function draw(a) {
-  const b = spot(inlet), stacked = innerWidth <= 640, reach = 30, side = stacked ? 1 : -1;
+  const b = spot(inlet), stacked = innerWidth <= 640, K = 0.74, reach = 22, side = stacked ? 1 : -1;
   const ax = a.x + reach, bx = b.x + side * reach;
   const far = Math.max(ax, bx) + 12;
   const d = stacked ? `M${ax} ${a.y}L${far} ${a.y}L${far} ${b.y}L${bx} ${b.y}` : `M${ax} ${a.y}L${(ax + bx) / 2} ${a.y}L${(ax + bx) / 2} ${b.y}L${bx} ${b.y}`;
   $$('path[class^=c-]', cable).forEach((p) => p.setAttribute('d', d));
-  $('.plug-a', cable).setAttribute('transform', `translate(${a.x} ${a.y})`);
-  $('.plug-b', cable).setAttribute('transform', `translate(${b.x} ${b.y}) scale(${side} 1)`);
+  $('.plug-a', cable).setAttribute('transform', `translate(${a.x} ${a.y}) scale(${K})`);
+  $('.plug-b', cable).setAttribute('transform', `translate(${b.x} ${b.y}) scale(${side * K} ${K})`);
 }
 function light(quick) {
   const items = $$('#case-steps li');
@@ -45,7 +45,7 @@ function plug(btn, quick) {
   const start = { ...from }, t0 = performance.now();
   moving = true;
   const tick = (t) => {
-    const to = spot(hole), k = Math.min(1, Math.max(0, (t - t0) / 380)), e = 1 - Math.pow(1 - k, 3), out = Math.sin(Math.PI * k) * 26;
+    const to = spot(hole), k = Math.min(1, Math.max(0, (t - t0) / 380)), e = 1 - Math.pow(1 - k, 3), out = Math.sin(Math.PI * k) * 18;
     from = { x: start.x + (to.x - start.x) * e + out, y: start.y + (to.y - start.y) * e };
     draw(from);
     if (k < 1) frame = requestAnimationFrame(tick); else { from = to; moving = false; light(false); }
