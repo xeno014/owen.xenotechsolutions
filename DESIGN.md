@@ -47,7 +47,7 @@ The page shows that with a cable. Plug it in and see the result.
 - Keep branch comments in the exact Bisaya words, with the English meaning below. Each comment is a bubble outlined by its own cable from the panel above. See `js/voices.js`.
 - Do not publish client names, employer names, IP addresses, keys or webhook links.
 - Say plainly that an LLM writes most of the code, and say what Owen does himself. The architecture and security are his. Never claim "coded alone".
-- Preview videos are short, have captions in the picture and never play by themselves. Say when the data is a sample.
+- Preview videos are short, have captions in the picture and never play by themselves. Only one plays at a time, because they have music. The Play button sits at the bottom right, away from the captions. Say when the data is a sample, and say that the picture is animated. The videos use the black, white and red XenoTech look, and that red stays inside them.
 - Show private systems as previews only: what they do, screenshots and a video. Do not publish how they work inside. Send questions to Owen.
 - Keep test results separate from real use.
 - No numbers in front of headings, no glow, no gradients on backgrounds.

@@ -11,6 +11,8 @@ IT and systems development by Owen Lourd L. Ravina, South Cotabato, Philippines:
 | Xeno PisoNet Manager | Live in 5 branches | [Preview](https://owen-xenotechsolutions.pages.dev/pisonet) | [Video](https://owen-xenotechsolutions.pages.dev/pisonet) | Private |
 | XenoWiFi Vendo OS | Being built | [Preview](https://owen-xenotechsolutions.pages.dev/#wifi) | [Video](https://owen-xenotechsolutions.pages.dev/#wifi) | Private |
 | XenoTech IP Monitor | Tested by me | [README](https://github.com/xeno014/xnetwork.monitoring#readme) | [Video](https://owen-xenotechsolutions.pages.dev/#homelab) | [Public](https://github.com/xeno014/xnetwork.monitoring) |
+| XenoMedia | Being built | [About it](https://owen-xenotechsolutions.pages.dev/#homelab) | [Trailer](https://owen-xenotechsolutions.pages.dev/#homelab) | Private |
+| Xeno Wireless Security Lab | Being built | [About it](https://owen-xenotechsolutions.pages.dev/#homelab) | [Trailer](https://owen-xenotechsolutions.pages.dev/#homelab) | Private |
 
 The code and technical details of my products are private. If you want to know more, [ask me](https://owen-xenotechsolutions.pages.dev/#contact).
 
@@ -25,7 +27,7 @@ Plain HTML, CSS and JavaScript. There is no build step: open `index.html` to vie
 | Email and Facebook buttons | `js/contact-details.js` |
 | Text and projects | `index.html` |
 | PisoNet preview | `pisonet.html` |
-| Preview videos and covers | `video/` |
+| Preview videos and covers | `video/` and `js/video.js` |
 | Resume request form | `resume.html` and `js/request.js` |
 | Colors and layout | `css/style.css` |
 | Design rules | `DESIGN.md` |
