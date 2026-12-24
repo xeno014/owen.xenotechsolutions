@@ -150,12 +150,18 @@ if(!(document.referrer.startsWith(location.origin+"/")&&performance.getEntriesBy
         <p class="links"><a href="pisonet.html">Preview</a><a href="#contact">Ask me for details</a><span>Code is private</span></p>
       </div>
       <div class="demo shop" id="shop">
-        <p class="demo-note">Try it: pick a PC, then drop a coin. Sample rate, ₱5 for 25 minutes.</p>
+        <p class="demo-note">Try it: pick a PC, press Insert coin, then drop coins. Sample rate, ₱5 for 25 minutes.</p>
         <div class="pcs" role="group" aria-label="Choose a PC"></div>
         <div class="shop-foot">
-          <p role="status"><strong id="pc-time">0:20</strong><span id="pc-name">left on PC 4</span></p>
-          <div class="coins"><button class="btn btn-line" type="button" data-coin="5">Drop ₱5</button><button class="btn btn-main" type="button" data-coin="10">Drop ₱10</button></div>
+          <p><strong id="pc-time">0:20:00</strong><span id="pc-name">left on PC 4</span></p>
+          <div class="coins">
+            <button class="btn btn-main" type="button" id="insert">Insert coin</button>
+            <button class="btn btn-line" type="button" data-coin="5" hidden>Drop ₱5</button>
+            <button class="btn btn-line" type="button" data-coin="10" hidden>Drop ₱10</button>
+            <button class="btn btn-main" type="button" id="paid" hidden>Done</button>
+          </div>
         </div>
+        <p class="shop-say" id="shop-say" role="status">Choose a PC and press Insert coin.</p>
       </div>
       <dl class="proof">
         <div><dt>branches running it locally</dt><dd>5</dd></div>

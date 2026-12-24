@@ -76,24 +76,45 @@ if (intro && !calm.matches && document.documentElement.classList.contains('intro
 
 /* 2. The cables that follow the scroll are in lan.js */
 
-/* 3. PisoNet demo, sample rate only: 5 minutes for each peso */
-const left = [84, 0, 45, 20, 0, 132, 60, 15];
-let seat = 3;
-const clock = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
-const pcs = left.map((_, i) => {
-  const b = document.createElement('button');
-  b.type = 'button'; b.className = 'pc'; b.innerHTML = '<span></span><strong></strong>';
-  b.addEventListener('click', () => { seat = i; shop(); });
+/* 3. PisoNet demo, sample rate only: 5 minutes for each peso.
+   Like the timer station: the coins of one payment are added up first, then go once to the chosen PC. */
+const seats = [84, 0, 45, 20, 0, 132, 60, 15].map((m) => m * 60); /* seconds left */
+let seat = 3, open = false, pesos = 0, closes = 0, opened = 0, last = performance.now();
+const say = $('#shop-say'), coinBtns = $$('[data-coin]'), insert = $('#insert'), paid = $('#paid');
+const words = (min) => { const h = Math.floor(min / 60), m = min % 60; return [h && `${h}h`, (m || !h) && `${m}m`].filter(Boolean).join(' '); };
+const long = (min) => { const h = Math.floor(min / 60), m = min % 60; return [h && `${h} ${h > 1 ? 'hours' : 'hour'}`, m && `${m} minutes`].filter(Boolean).join(' '); };
+const clock = (sec) => `${Math.floor(sec / 3600)}:${String(Math.floor(sec / 60) % 60).padStart(2, '0')}:${String(Math.floor(sec) % 60).padStart(2, '0')}`;
+const pcs = seats.map((_, i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'pc';
+  b.innerHTML = `<span>PC ${i + 1}</span><strong></strong>`;
+  b.addEventListener('click', () => { seat = i; say.textContent = `PC ${i + 1} chosen. Press Insert coin.`; shop(); });
   $('.pcs').append(b); return b;
 });
 function shop() {
   pcs.forEach((b, i) => {
-    b.classList.toggle('live', left[i] > 0); b.setAttribute('aria-pressed', i === seat);
-    b.firstChild.textContent = `PC ${i + 1}`; b.lastChild.textContent = left[i] ? clock(left[i]) : 'Free';
+    const used = seats[i] > 0;
+    b.classList.toggle('live', used); b.setAttribute('aria-pressed', i === seat); b.disabled = open && i !== seat;
+    $('strong', b).textContent = used ? words(Math.ceil(seats[i] / 60)) : 'Free';
   });
-  $('#pc-time').textContent = clock(left[seat]); $('#pc-name').textContent = `left on PC ${seat + 1}`;
+  $('#pc-time').textContent = open ? `₱${pesos}` : clock(seats[seat]);
+  $('#pc-name').textContent = open ? `${pesos ? `${long(pesos * 5)} for` : 'inserted for'} PC ${seat + 1}, closes in ${Math.max(0, Math.ceil(closes))} s` : `left on PC ${seat + 1}`;
+  insert.hidden = open; paid.hidden = !open; coinBtns.forEach((b) => { b.hidden = !open; });
 }
-$$('[data-coin]').forEach((b) => b.addEventListener('click', () => { left[seat] = Math.min(599, left[seat] + b.dataset.coin * 5); shop(); }));
+function finish() {
+  if (!open) return;
+  const wasFree = seats[seat] <= 0, focus = document.activeElement === paid;
+  open = false; seats[seat] += pesos * 300;
+  say.textContent = pesos ? `₱${pesos} paid. ${long(pesos * 5)} added to PC ${seat + 1}${wasFree ? ', and the PC unlocks' : ''}.` : 'No coin was dropped, so no time was added.';
+  pesos = 0; shop(); if (focus) insert.focus();
+}
+insert.addEventListener('click', () => { open = true; opened = performance.now(); pesos = 0; closes = 12; say.textContent = `Coin slot open for PC ${seat + 1} only. Drop your coins.`; shop(); coinBtns[0].focus({ preventScroll: true }); });
+coinBtns.forEach((b) => b.addEventListener('click', (e) => { if (e.detail && performance.now() - opened < 350) return; /* a double click on Insert coin is not a coin */ pesos += +b.dataset.coin; closes = 12; say.textContent = `₱${b.dataset.coin} received. Total ₱${pesos}. Drop more, or press Done.`; shop(); }));
+paid.addEventListener('click', finish);
+setInterval(() => {
+  const now = performance.now(), dt = (now - last) / 1000; last = now;
+  seats.forEach((s, i) => { seats[i] = Math.max(0, s - dt); });
+  if (open && (closes -= dt) <= 0) finish(); else shop();
+}, 1000);
 shop();
 
 /* 4. XenoWiFi checks: one square for each check */
