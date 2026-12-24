@@ -2,19 +2,19 @@
 
 IT and systems development by Owen Lourd L. Ravina, South Cotabato, Philippines: networks, systems integration, software and automation.
 
-**[Open the portfolio](https://xeno014.github.io/owen.xenotechsolutions/)**
+**[Open the portfolio](https://owen-xenotechsolutions.pages.dev/)**
 
 ## Projects
 
 | Project | Status | Documentation | Demo | Code |
 |---|---|---|---|---|
-| Xeno PisoNet Manager | Live in 5 branches | [Preview](https://xeno014.github.io/owen.xenotechsolutions/pisonet.html) | [Video](https://xeno014.github.io/owen.xenotechsolutions/pisonet.html) | Private |
-| XenoWiFi Vendo OS | Being built | [Preview](https://xeno014.github.io/owen.xenotechsolutions/#wifi) | [Video](https://xeno014.github.io/owen.xenotechsolutions/#wifi) | Private |
-| XenoTech IP Monitor | Tested by me | [README](https://github.com/xeno014/xnetwork.monitoring#readme) | [Video](https://xeno014.github.io/owen.xenotechsolutions/#homelab) | [Public](https://github.com/xeno014/xnetwork.monitoring) |
+| Xeno PisoNet Manager | Live in 5 branches | [Preview](https://owen-xenotechsolutions.pages.dev/pisonet) | [Video](https://owen-xenotechsolutions.pages.dev/pisonet) | Private |
+| XenoWiFi Vendo OS | Being built | [Preview](https://owen-xenotechsolutions.pages.dev/#wifi) | [Video](https://owen-xenotechsolutions.pages.dev/#wifi) | Private |
+| XenoTech IP Monitor | Tested by me | [README](https://github.com/xeno014/xnetwork.monitoring#readme) | [Video](https://owen-xenotechsolutions.pages.dev/#homelab) | [Public](https://github.com/xeno014/xnetwork.monitoring) |
 
-The code and technical details of my products are private. If you want to know more, [ask me](https://xeno014.github.io/owen.xenotechsolutions/#contact).
+The code and technical details of my products are private. If you want to know more, [ask me](https://owen-xenotechsolutions.pages.dev/#contact).
 
-My resume is not in this repository. [Ask me for it](https://xeno014.github.io/owen.xenotechsolutions/resume.html).
+My resume is not in this repository. [Ask me for it](https://owen-xenotechsolutions.pages.dev/resume).
 
 ## Change this site
 
@@ -30,9 +30,14 @@ Plain HTML, CSS and JavaScript. There is no build step: open `index.html` to vie
 | Colors and layout | `css/style.css` |
 | Design rules | `DESIGN.md` |
 
-## Publish with GitHub Pages
+## Publish
 
-Repository **Settings > Pages > Deploy from a branch > main > / (root) > Save**.
+Each push to `main` updates both sites:
+
+- Main address: https://owen-xenotechsolutions.pages.dev/ (Cloudflare Pages)
+- Second copy: https://xeno014.github.io/owen.xenotechsolutions/ (GitHub Pages)
+
+Both copies tell Google that the Cloudflare address is the main one.
 
 ## Help Google find it
 

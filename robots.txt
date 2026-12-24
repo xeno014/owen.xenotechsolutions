@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://owen-xenotechsolutions.pages.dev/sitemap.xml
