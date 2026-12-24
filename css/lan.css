@@ -1,0 +1,41 @@
+/* Patch panels between sections. The cables are drawn in js/lan.js */
+.zig{position:relative;height:clamp(440px,37vw,540px);background-color:#cfd9d5;overflow:hidden}
+.zig::before,.zig::after{content:"";position:absolute;top:0;bottom:0;width:clamp(14px,2.200vw,30px);background:radial-gradient(circle,#0e1f1a 0 3px,transparent 3.500px) center 0/100% 34px,#b9c6c1}
+.zig::before{left:0}.zig::after{right:0}
+.zig svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:butt;stroke-linejoin:round}
+.zig-box{fill:#eef3f1;stroke:#9fb0a9;stroke-width:1.500}
+.zig-tab-top{fill:var(--above,var(--paper))}.zig-tab-end{fill:var(--below,var(--paper))}
+.zig-led{fill:var(--led-off)}
+.zig-port.on .zig-led{fill:var(--led-on);stroke:#0a6b4b;animation:zig-led .5s steps(1)}
+.zig-port.on>g{animation:zig-click .24s ease-out}
+.zig-edge{stroke:color-mix(in srgb,var(--cable) 60%,#000);stroke-width:17}
+.zig-body{stroke:var(--cable);stroke-width:13.500}
+.zig-shine{stroke:rgba(255,255,255,.42);stroke-width:3;transform:translate(-3px,-3px)}
+.zig-boot{fill:var(--cable)}
+@keyframes zig-led{0%{fill:var(--led-busy)}30%{fill:var(--led-off)}55%{fill:var(--led-busy)}80%{fill:var(--led-off)}}
+@keyframes zig-click{45%{transform:scale(1.120)}}
+/* Between two projects: one cable, no panel behind it */
+.zig-open{height:clamp(170px,17vw,220px);background:none;margin-block:clamp(20px,3vw,44px) 0}
+.zig-open::before,.zig-open::after{display:none}
+.zig-open .zig-tab-top,.zig-open .zig-tab-end{fill:var(--panel)}
+.zig-open+.job{margin-top:clamp(20px,3vw,40px)}
+
+/* The next section stays off until the last cable is connected, and goes off again when it unplugs */
+.lan-on .lan-host>*{transition:opacity .5s ease-out,transform .6s cubic-bezier(.2,.7,.2,1)}
+.lan-on .lan-host>*+*{transition-delay:.12s}
+.lan-on .lan-host:not(.linked)>*{opacity:0;transform:translateY(34px);pointer-events:none;transition-duration:.22s;transition-delay:0s}
+@property --p{syntax:"<number>";inherits:true;initial-value:0}
+.lan-host{transition:--p .9s cubic-bezier(.4,0,.2,1)}
+.lan-host.linked{--p:1!important}
+.lan-host{--p:0;--lit:var(--ink);--dim:#a9b9b3}
+.lab.lan-host{--lit:#fff;--dim:#40584f}
+.consult.lan-host,.contact.lan-host{--lit:#fff;--dim:#34705c}
+.lan-on .lan-host h2{color:transparent;background:linear-gradient(90deg,var(--lit) calc(var(--p)*112% - 12%),var(--dim) calc(var(--p)*112%));-webkit-background-clip:text;background-clip:text;padding-bottom:.08em}
+.lan-on .paper .sheet h2{color:var(--link);background:none;padding-bottom:0}
+.lan-on .work.lan-host .job h2{color:var(--ink);background:none}
+.lan-on .work .job.lan-host h2{color:transparent;background:linear-gradient(90deg,var(--lit) calc(var(--p)*112% - 12%),var(--dim) calc(var(--p)*112%));-webkit-background-clip:text;background-clip:text}
+.zig svg,.trunk{pointer-events:none}
+@media (max-width:640px){.zig{height:450px}.zig-open{height:170px}}
+@media (prefers-reduced-motion:reduce){.zig *{animation:none!important}.lan-host,.lan-on .lan-host>*{transition:none!important}}
+@media (forced-colors:active){.lan-on .lan-host h2{color:CanvasText!important;background:none!important}}
+@media print{.zig{display:none}.lan-on .lan-host>*{opacity:1!important;transform:none!important}}

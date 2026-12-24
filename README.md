@@ -1,0 +1,51 @@
+# Owen Lourd L. Ravina: portfolio
+
+IT and systems development by Owen Lourd L. Ravina, South Cotabato, Philippines: networks, systems integration, software and automation.
+
+**[Open the portfolio](https://xeno014.github.io/owen.xenotechsolutions/)**
+
+## Projects
+
+| Project | Status | Documentation | Demo | Code |
+|---|---|---|---|---|
+| Xeno PisoNet Manager | Live in 5 branches | [Preview](https://xeno014.github.io/owen.xenotechsolutions/pisonet.html) | [Video](https://xeno014.github.io/owen.xenotechsolutions/pisonet.html) | Private |
+| XenoWiFi Vendo OS | Being built | [Preview](https://xeno014.github.io/owen.xenotechsolutions/#wifi) | [Video](https://xeno014.github.io/owen.xenotechsolutions/#wifi) | Private |
+| XenoTech IP Monitor | Tested by me | [README](https://github.com/xeno014/xnetwork.monitoring#readme) | [Video](https://xeno014.github.io/owen.xenotechsolutions/#homelab) | [Public](https://github.com/xeno014/xnetwork.monitoring) |
+
+The code and technical details of my products are private. If you want to know more, [ask me](https://xeno014.github.io/owen.xenotechsolutions/#contact).
+
+My resume is not in this repository. [Ask me for it](https://xeno014.github.io/owen.xenotechsolutions/resume.html).
+
+## Change this site
+
+Plain HTML, CSS and JavaScript. There is no build step: open `index.html` to view it.
+
+| Change | File |
+|---|---|
+| Email and Facebook buttons | `js/contact-details.js` |
+| Text and projects | `index.html` |
+| PisoNet preview | `pisonet.html` |
+| Preview videos and covers | `video/` |
+| Resume request form | `resume.html` and `js/request.js` |
+| Colors and layout | `css/style.css` |
+| Design rules | `DESIGN.md` |
+
+## Publish with GitHub Pages
+
+Repository **Settings > Pages > Deploy from a branch > main > / (root) > Save**.
+
+## Help Google find it
+
+1. Open Google Search Console and add the site address as a **URL prefix** property.
+2. Choose the **HTML tag** check, and paste the tag into the `<head>` of `index.html`.
+3. Submit `sitemap.xml`.
+
+Keep `google6df991a456274427.html` and the `google-site-verification` tag in `index.html`. Google checks them again from time to time.
+
+A new sitemap can show "Couldn't fetch" at first. Wait a day or more, then look again.
+
+If the site address changes, update it in the `<head>` of the four pages and in `sitemap.xml`.
+
+Some projects on this site are LLM-assisted. I verify the code and every database myself.
+
+The font is Mona Sans, under the license in `fonts/OFL.txt`.

@@ -1,0 +1,8 @@
+.taste-skill/
+node_modules/
+.DS_Store
+
+# Private: resumes stay out of this public repository
+*.pdf
+*.docx
+resume/
