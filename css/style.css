@@ -266,15 +266,23 @@ footer{background:var(--ink);color:#c5d3cd}
 .lab .clip h3{color:#fff}.lab .clip .btn-line,.mon .btn-line{color:#fff}.lab .clip .btn-line:hover,.mon .btn-line:hover{background:#fff;border-color:#fff;color:var(--ink)}
 .lab .clip{margin-top:clamp(48px,6vw,84px)}
 
-/* Branch comments */
-.voices{margin-top:clamp(40px,5vw,64px)}
-.voices h3{font-size:25px;line-height:1.2;font-stretch:86%;font-weight:720;margin-bottom:22px}
-.voices>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(36px,6vw,88px)}
-.voices figure{display:flex;flex-direction:column}
-.voices blockquote{margin:0;color:var(--ink);font-size:clamp(20px,1.800vw,24px);line-height:1.38;font-weight:620;text-wrap:pretty}
-.sub-en{margin-top:10px;max-width:36em}.sub-en span{font-weight:650}
-.voices figcaption{order:-1;margin-bottom:6px;font-weight:600;color:var(--link)}
-.voices .small{margin-top:26px}
+/* Branch comments. js/voices.js draws one cable from the panel above to each bubble */
+.voices{--channel:190px;position:relative;grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:66px var(--channel)}
+.voices h3{font-size:clamp(28px,2.800vw,38px);line-height:1.1;font-stretch:84%;font-weight:740}
+.voices-note{font-size:16px;max-width:24em}
+.voices svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke-linejoin:round}
+.bubble{position:relative;z-index:1;display:flex;flex-direction:column;padding:32px 30px 30px;border-radius:18px;background:#fff}
+.voices.wired .bubble{background:none}
+.bubble blockquote{margin:0;color:var(--ink);font-size:clamp(19px,1.700vw,23px);line-height:1.38;font-weight:620;text-wrap:pretty}
+.bubble figcaption{order:-1;margin-bottom:6px;font-weight:650;color:var(--link)}
+.sub-en{margin-top:10px}.sub-en span{font-weight:650}
+.voices.wired .bubble>*{opacity:0;transition:opacity .3s}.voices.wired .bubble.on>*{opacity:1}
+.v-fill{fill:#fff;opacity:0;transition:opacity .3s}.v-fill.on{opacity:1}
+.v-edge{stroke:color-mix(in srgb,var(--cable) 60%,#000);stroke-width:var(--w1)}
+.v-body{stroke:var(--cable);stroke-width:var(--w2)}
+.v-shine{stroke:rgba(255,255,255,.42);stroke-width:var(--w3);transform:translate(-2px,-2px)}
+.v-boot{fill:var(--cable)}
+.v-led{fill:var(--led-off)}.on>.v-led{fill:var(--led-on);stroke:#0a6b4b}
 .hear{margin-top:28px}.hear a{font-weight:650}
 
 /* Resume request */
@@ -332,6 +340,9 @@ footer{background:var(--ink);color:#c5d3cd}
   .job-piso,.job-wifi,.lab-in,.contact-in{grid-template-columns:minmax(0,1fr)}
   .job-wifi .job-text,.checks{grid-column:1;grid-row:auto}
   .rows{grid-template-columns:1fr 1fr}
+  .voices{grid-template-columns:minmax(0,1fr);gap:40px;padding-left:62px}
+  .voices-note{margin-top:-26px}
+  .bubble{padding:26px 22px 24px}
   .consult-top,.sides,.running,.lab-more,.pair,.parts,.clip,.how-top,.how-in,.topics{grid-template-columns:minmax(0,1fr)}
   .proof{grid-template-columns:1fr 1fr}
   .about-in{grid-template-columns:1fr;gap:0}
@@ -356,7 +367,7 @@ footer{background:var(--ink);color:#c5d3cd}
   .pc:nth-child(n){min-width:0}
   .coins{width:100%}.coins .btn{flex:1}
   .dots{grid-template-columns:repeat(17,1fr)}
-  .pair,.rows,.voices>div,.fields{grid-template-columns:1fr}
+  .pair,.rows,.fields{grid-template-columns:1fr}
   .devs button{padding:12px}
   .grid thead{position:absolute;clip-path:inset(50%)}
   .grid tr{display:block;border-top:1px solid #a9b9b3;padding:18px 0}

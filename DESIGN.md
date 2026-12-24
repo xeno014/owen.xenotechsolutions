@@ -43,7 +43,7 @@ The page shows that with a cable. Plug it in and see the result.
 - Say the status in words beside every light. Never rely on color alone.
 - Use sentence case, short words and real facts. Label every demo as a sample.
 - Never put the resume, its text or its PDFs in this repository. Visitors ask for it by email.
-- Keep branch comments in the exact Bisaya words, with the English meaning below.
+- Keep branch comments in the exact Bisaya words, with the English meaning below. Each comment is a bubble outlined by its own cable from the panel above. See `js/voices.js`.
 - Do not publish client names, employer names, IP addresses, keys or webhook links.
 - Say plainly that an LLM writes most of the code, and say what Owen does himself. The architecture and security are his. Never claim "coded alone".
 - Preview videos are short, have captions in the picture and never play by themselves. Say when the data is a sample.
