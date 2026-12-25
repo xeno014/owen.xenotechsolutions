@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering: Architecture, Database, API and Tests | Owen Lourd L. Ravina</title>
+<meta name="description" content="How Owen Lourd L. Ravina builds and tests his systems: a simplified architecture and database, a sample API, a test report and three real problems he solved.">
+<link rel="canonical" href="https://owen-xenotechsolutions.pages.dev/engineering">
+<meta name="author" content="Owen Lourd L. Ravina">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Owen Lourd L. Ravina">
+<meta property="og:title" content="Engineering: Architecture, Database, API and Tests | Owen Lourd L. Ravina">
+<meta property="og:description" content="How Owen Lourd L. Ravina builds and tests his systems: a simplified architecture and database, a sample API, a test report and three real problems he solved.">
+<meta property="og:url" content="https://owen-xenotechsolutions.pages.dev/engineering">
+<meta property="og:image" content="https://owen-xenotechsolutions.pages.dev/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "How my systems are built and tested", "description": "How Owen Lourd L. Ravina builds and tests his systems: a simplified architecture and database, a sample API, a test report and three real problems he solved.", "url": "https://owen-xenotechsolutions.pages.dev/engineering", "datePublished": "2026-12-26", "author": {"@type": "Person", "@id": "https://owen-xenotechsolutions.pages.dev/#owen", "name": "Owen Lourd L. Ravina", "url": "https://owen-xenotechsolutions.pages.dev/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://owen-xenotechsolutions.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Engineering", "item": "https://owen-xenotechsolutions.pages.dev/engineering"}]}]}</script>
+<meta name="theme-color" content="#0b3d2f">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/lan.css">
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header class="bar">
+  <div class="wrap bar-in">
+    <div class="me-bar">
+      <button class="mode" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Light or dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button>
+      <a class="brand" href="index.html">Owen Lourd L. Ravina</a>
+    </div>
+    <nav aria-label="Main">
+      <a href="index.html#projects">Projects</a>
+      <a class="wide" href="index.html#homelab">Homelab</a>
+      <a class="wide" href="index.html#consultation">Consultation</a>
+      <a class="wide" href="index.html#automation">Automation</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="about.html">About</a>
+      <a href="resume.html">Resume</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="case-top" id="top">
+  <div class="wrap">
+    <h1>How my systems are built and tested</h1>
+    <p class="case-lead">This is a simplified look at Xeno PisoNet Manager, which runs in 5 internet café branches. I changed the names and left out the private parts, such as security, licensing and the coin messages.</p>
+    <p class="jump"><a href="#architecture">Architecture</a><a href="#database">Database</a><a href="#api">Sample API</a><a href="#problems">Problems I solved</a><a href="#tests">Test report</a><a href="#code">Code sample</a></p>
+  </div>
+</section>
+
+<div class="zig" data-cables="orange,blue,green,brown" data-from="left" style="--above:var(--rack);--below:var(--paper)"></div>
+
+<section class="case" id="architecture">
+  <div class="wrap">
+    <h2>One main computer decides everything</h2>
+    <p class="case-lead">A café PC never decides how much time a player has. It asks the main computer, so all the money and time are checked in one place.</p>
+    <figure class="diagram"><svg class="d-wide" viewBox="0 0 1120 500" role="img" aria-label="The coin slot sends coins to the coin board, and the coin board sends them to the main computer. The Timer Station is where the player picks a PC. The main computer has the rules, the database and the backups. It controls every café PC, and each PC also runs a watchdog. The owner uses a dashboard and a phone app. Everything is on the café network, and the internet is not needed."><g style="--cable:var(--orange)"><path class="d-edge" d="M130 110V170"/><path class="d-body" d="M130 110V170"/><path class="d-shine" d="M130 110V170"/></g><g style="--cable:var(--orange)"><path class="d-edge" d="M240 220H330V200H430"/><path class="d-body" d="M240 220H330V200H430"/><path class="d-shine" d="M240 220H330V200H430"/></g><g style="--cable:var(--blue)"><path class="d-edge" d="M240 420H330V360H430"/><path class="d-body" d="M240 420H330V360H430"/><path class="d-shine" d="M240 420H330V360H430"/></g><g style="--cable:var(--green)"><path class="d-edge" d="M710 200H790V130H880"/><path class="d-body" d="M710 200H790V130H880"/><path class="d-shine" d="M710 200H790V130H880"/></g><g style="--cable:var(--brown)"><path class="d-edge" d="M710 360H790V430H880"/><path class="d-body" d="M710 360H790V430H880"/><path class="d-shine" d="M710 360H790V430H880"/></g><rect class="d-box" x="0" y="0" width="240" height="112" rx="10"/><text class="d-h" x="18" y="32">Coin slot</text><text class="d-t" x="18" y="57">One for the whole café</text><rect class="d-box" x="0" y="168" width="240" height="112" rx="10"/><text class="d-h" x="18" y="200">Coin board</text><text class="d-t" x="18" y="225">ESP32. Counts the coins</text><text class="d-t" x="18" y="248">and remembers them</text><rect class="d-box" x="0" y="368" width="240" height="112" rx="10"/><text class="d-h" x="18" y="400">Timer Station</text><text class="d-t" x="18" y="425">The player picks a PC</text><text class="d-t" x="18" y="448">and inserts coins</text><rect class="d-dark" x="430" y="70" width="280" height="380" rx="10"/><text class="d-h d-on" x="450" y="106">Main computer</text><text class="d-t d-on" x="450" y="130">The only one that decides</text><rect class="d-in" x="450" y="152" width="240" height="78" rx="7"/><text class="d-h d-on" x="464" y="184">Rules</text><text class="d-t d-on" x="464" y="209">Rates, time and log-ins</text><rect class="d-in" x="450" y="246" width="240" height="78" rx="7"/><text class="d-h d-on" x="464" y="278">Database</text><text class="d-t d-on" x="464" y="303">Accounts, payments and time</text><rect class="d-in" x="450" y="340" width="240" height="78" rx="7"/><text class="d-h d-on" x="464" y="372">Backups</text><text class="d-t d-on" x="464" y="397">Before each update</text><rect class="d-box" x="896" y="24" width="224" height="180" rx="10"/><rect class="d-box" x="888" y="32" width="224" height="180" rx="10"/><rect class="d-box" x="880" y="40" width="224" height="180" rx="10"/><text class="d-h" x="898" y="72">Every café PC</text><text class="d-t" x="898" y="97">Shows the player&#x27;s time</text><text class="d-t" x="898" y="120">Locks when time ends</text><rect class="d-soft" x="896" y="136" width="192" height="68" rx="7"/><text class="d-h" x="908" y="162">Watchdog</text><text class="d-t d-s" x="908" y="187">Restarts a stuck program</text><rect class="d-box" x="880" y="340" width="224" height="150" rx="10"/><text class="d-h" x="898" y="372">Owner</text><text class="d-t" x="898" y="397">Dashboard on a PC</text><text class="d-t" x="898" y="420">App on an Android phone</text><text class="d-t" x="898" y="443">Same café network only</text></svg><svg class="d-phone" viewBox="0 0 352 760" role="img" aria-label="The coin slot sends coins to the coin board, and the coin board sends them to the main computer. The Timer Station is where the player picks a PC. The main computer has the rules, the database and the backups. It controls every café PC, and each PC also runs a watchdog. The owner uses a dashboard and a phone app. Everything is on the café network, and the internet is not needed."><g style="--cable:var(--orange)"><path class="d-edge" d="M80 92V140"/><path class="d-body" d="M80 92V140"/><path class="d-shine" d="M80 92V140"/></g><g style="--cable:var(--orange)"><path class="d-edge" d="M80 230V296"/><path class="d-body" d="M80 230V296"/><path class="d-shine" d="M80 230V296"/></g><g style="--cable:var(--blue)"><path class="d-edge" d="M264 92V296"/><path class="d-body" d="M264 92V296"/><path class="d-shine" d="M264 92V296"/></g><g style="--cable:var(--green)"><path class="d-edge" d="M80 560V612"/><path class="d-body" d="M80 560V612"/><path class="d-shine" d="M80 560V612"/></g><g style="--cable:var(--brown)"><path class="d-edge" d="M264 560V612"/><path class="d-body" d="M264 560V612"/><path class="d-shine" d="M264 560V612"/></g><rect class="d-box" x="0" y="0" width="168" height="96" rx="10"/><text class="d-h" x="18" y="32">Coin slot</text><text class="d-t" x="18" y="57">One for the café</text><rect class="d-box" x="184" y="0" width="168" height="96" rx="10"/><text class="d-h" x="202" y="32">Timer Station</text><text class="d-t" x="202" y="57">Pick a PC, pay</text><rect class="d-box" x="0" y="138" width="168" height="96" rx="10"/><text class="d-h" x="18" y="170">Coin board</text><text class="d-t" x="18" y="195">ESP32</text><rect class="d-dark" x="0" y="292" width="352" height="272" rx="10"/><text class="d-h d-on" x="18" y="324">Main computer</text><text class="d-t d-on" x="18" y="349">The only one that decides</text><rect class="d-in" x="14" y="364" width="324" height="56" rx="7"/><text class="d-h d-on" x="28" y="388">Rules</text><text class="d-t d-on" x="28" y="409">Rates, time and log-ins</text><rect class="d-in" x="14" y="428" width="324" height="56" rx="7"/><text class="d-h d-on" x="28" y="452">Database</text><text class="d-t d-on" x="28" y="473">Accounts, payments and time</text><rect class="d-in" x="14" y="492" width="324" height="56" rx="7"/><text class="d-h d-on" x="28" y="516">Backups</text><text class="d-t d-on" x="28" y="537">Before each update</text><rect class="d-box" x="0" y="608" width="168" height="150" rx="10"/><text class="d-h" x="18" y="640">Every café PC</text><text class="d-t" x="18" y="665">Shows the time</text><text class="d-t" x="18" y="688">Locks at zero</text><text class="d-t" x="18" y="711">Has a watchdog</text><rect class="d-box" x="184" y="608" width="168" height="150" rx="10"/><text class="d-h" x="202" y="640">Owner</text><text class="d-t" x="202" y="665">Dashboard</text><text class="d-t" x="202" y="688">Android app</text><text class="d-t" x="202" y="711">Café network only</text></svg><figcaption>Simplified architecture. Everything runs on the café's own network, with or without internet.</figcaption></figure>
+  </div>
+</section>
+<section class="case tint" id="database">
+  <div class="wrap">
+    <h2>Every peso and minute has a record</h2>
+    <p class="case-lead">The real database has more tables. These six are renamed, and they show the main idea.</p>
+    <figure class="diagram"><svg class="d-wide" viewBox="0 0 1120 600" role="img" aria-label="Six tables. A payment has many coins and gives one time entry. A player has many payments, time entries and sessions. A station has many payments and sessions."><path class="d-line" d="M400 70H320"/><text class="d-n" x="376" y="60">1</text><text class="d-n" x="327" y="60">many</text><path class="d-line" d="M800 70H720"/><text class="d-n" x="780" y="60">1</text><text class="d-n" x="727" y="60">many</text><path class="d-line" d="M560 340V214"/><text class="d-n" x="570" y="332">1</text><text class="d-n" x="570" y="238">many</text><path class="d-line" d="M400 420H320"/><text class="d-n" x="376" y="410">1</text><text class="d-n" x="327" y="410">many</text><path class="d-line" d="M720 420H800"/><text class="d-n" x="728" y="410">1</text><text class="d-n" x="757" y="410">many</text><path class="d-line" d="M960 152V340"/><text class="d-n" x="970" y="184">1</text><text class="d-n" x="970" y="332">many</text><path class="d-line" d="M400 180H360V280H160V340"/><text class="d-n" x="376" y="170">1</text><text class="d-n" x="170" y="332">0 or 1</text><path class="d-line" d="M960 554V590H160V554"/><text class="d-n" x="970" y="578">1</text><text class="d-n" x="110" y="578">many</text><rect class="d-box" x="0" y="0" width="320" height="184" rx="10"/><path class="d-dark" d="M0 44V10a10 10 0 0 1 10 -10h300a10 10 0 0 1 10 10V44z"/><text class="d-h d-on" x="18" y="30">Coin</text><text class="d-f" x="18" y="72">id</text><text class="d-t d-s" x="302" y="72" text-anchor="end">unique</text><text class="d-f" x="18" y="103">payment</text><text class="d-f" x="18" y="134">pesos</text><text class="d-f" x="18" y="165">source</text><text class="d-t d-s" x="302" y="165" text-anchor="end">coin or bill</text><rect class="d-box" x="400" y="0" width="320" height="215" rx="10"/><path class="d-dark" d="M400 44V10a10 10 0 0 1 10 -10h300a10 10 0 0 1 10 10V44z"/><text class="d-h d-on" x="418" y="30">Payment</text><text class="d-f" x="418" y="72">id</text><text class="d-t d-s" x="702" y="72" text-anchor="end">unique</text><text class="d-f" x="418" y="103">player</text><text class="d-f" x="418" y="134">station</text><text class="d-f" x="418" y="165">pesos</text><text class="d-f" x="418" y="196">status</text><rect class="d-box" x="800" y="0" width="320" height="153" rx="10"/><path class="d-dark" d="M800 44V10a10 10 0 0 1 10 -10h300a10 10 0 0 1 10 10V44z"/><text class="d-h d-on" x="818" y="30">Station</text><text class="d-f" x="818" y="72">id</text><text class="d-t d-s" x="1102" y="72" text-anchor="end">unique</text><text class="d-f" x="818" y="103">name</text><text class="d-f" x="818" y="134">status</text><text class="d-t d-s" x="1102" y="134" text-anchor="end">free, in use, offline</text><rect class="d-box" x="0" y="340" width="320" height="215" rx="10"/><path class="d-dark" d="M0 384V350a10 10 0 0 1 10 -10h300a10 10 0 0 1 10 10V384z"/><text class="d-h d-on" x="18" y="370">Time entry</text><text class="d-f" x="18" y="412">id</text><text class="d-t d-s" x="302" y="412" text-anchor="end">unique</text><text class="d-f" x="18" y="443">player</text><text class="d-f" x="18" y="474">payment or session</text><text class="d-f" x="18" y="505">seconds</text><text class="d-t d-s" x="302" y="505" text-anchor="end">plus or minus</text><text class="d-f" x="18" y="536">balance after</text><rect class="d-box" x="400" y="340" width="320" height="153" rx="10"/><path class="d-dark" d="M400 384V350a10 10 0 0 1 10 -10h300a10 10 0 0 1 10 10V384z"/><text class="d-h d-on" x="418" y="370">Player</text><text class="d-f" x="418" y="412">id</text><text class="d-t d-s" x="702" y="412" text-anchor="end">unique</text><text class="d-f" x="418" y="443">username</text><text class="d-t d-s" x="702" y="443" text-anchor="end">unique</text><text class="d-f" x="418" y="474">saved seconds</text><text class="d-t d-s" x="702" y="474" text-anchor="end">never below 0</text><rect class="d-box" x="800" y="340" width="320" height="215" rx="10"/><path class="d-dark" d="M800 384V350a10 10 0 0 1 10 -10h300a10 10 0 0 1 10 10V384z"/><text class="d-h d-on" x="818" y="370">Session</text><text class="d-f" x="818" y="412">id</text><text class="d-t d-s" x="1102" y="412" text-anchor="end">unique</text><text class="d-f" x="818" y="443">player</text><text class="d-f" x="818" y="474">station</text><text class="d-f" x="818" y="505">seconds used</text><text class="d-f" x="818" y="536">ended</text></svg><div class="d-phone tables"><div><h3>Coin</h3><ul><li>id<span>unique</span></li><li>payment</li><li>pesos</li><li>source<span>coin or bill</span></li></ul><p>Belongs to one payment.</p></div><div><h3>Payment</h3><ul><li>id<span>unique</span></li><li>player</li><li>station</li><li>pesos</li><li>status</li></ul><p>Belongs to one player and one station. Has many coins, and gives one time entry.</p></div><div><h3>Station</h3><ul><li>id<span>unique</span></li><li>name</li><li>status<span>free, in use, offline</span></li></ul><p>Has many payments and sessions.</p></div><div><h3>Time entry</h3><ul><li>id<span>unique</span></li><li>player</li><li>payment or session</li><li>seconds<span>plus or minus</span></li><li>balance after</li></ul><p>Belongs to one player. Comes from one payment or one session.</p></div><div><h3>Player</h3><ul><li>id<span>unique</span></li><li>username<span>unique</span></li><li>saved seconds<span>never below 0</span></li></ul><p>Has many payments, time entries and sessions.</p></div><div><h3>Session</h3><ul><li>id<span>unique</span></li><li>player</li><li>station</li><li>seconds used</li><li>ended</li></ul><p>Belongs to one player and one station.</p></div></div><figcaption>Simplified database with changed names.</figcaption></figure>
+    <h3 class="sub">The database itself refuses these mistakes</h3>
+    <ul class="list rules">
+      <li>Adding time twice for one payment</li>
+      <li>A balance below zero</li>
+      <li>Two open sessions for one player or on one PC</li>
+      <li>Counting the same coin twice</li>
+    </ul>
+  </div>
+</section>
+<section class="case" id="api">
+  <div class="wrap two">
+    <div>
+      <h2>A sample API</h2>
+      <p class="case-lead">This is a made-up example, not the API of my products. It shows the rule I care about most: a payment that is sent twice must be added only once.</p>
+      <ol class="steps">
+        <li>The app gives each payment its own key.</li>
+        <li>The connection drops, so the app sends the payment again with the same key.</li>
+        <li>The server knows the key. It returns the first result and adds nothing.</li>
+      </ol>
+      <p class="links"><a href="docs/sample-api.yaml">Open the full sample (OpenAPI 3.1)</a></p>
+    </div>
+    <pre class="code" tabindex="0" aria-label="Sample request and reply"><code><b>POST /v1/payments</b>
+Idempotency-Key: 7f3c9a10-5b2e-4d61
+
+{
+  "playerId": "pl_18",
+  "amount": 15
+}
+
+<b>201 Created</b>
+{
+  "id": "pay_301",
+  "playerId": "pl_18",
+  "amount": 15,
+  "secondsAdded": 4500,
+  "balanceSeconds": 5700
+}
+
+<b>Same key again: 200 OK</b>
+The same reply. No time is added.</code></pre>
+  </div>
+</section>
+
+<div class="zig" data-cables="orange,brown,green,blue" data-from="right" style="--above:var(--paper);--below:var(--panel)"></div>
+
+<section class="case tint" id="problems">
+  <div class="wrap">
+    <h2>Three problems I had to solve</h2>
+    <p class="case-lead">I made these problems happen again, decided how the fixes should work, and tested them before a branch got them. An LLM wrote most of the code under my direction.</p>
+    <article class="solved">
+      <h3>A PC looked offline while someone was playing</h3>
+      <dl>
+        <div><dt>What I saw</dt><dd>The Timer Station showed a PC as offline, but a player was using it. The records showed that the time was not counted. It was rare, and only on one PC at a time.</dd></div>
+        <div><dt>Cause</dt><dd>The connection had stopped without an error. The main computer knew it, but the PC still thought it was connected, so it never tried to connect again.</dd></div>
+        <div><dt>Fix</dt><dd>Three checks, so one failure is not enough. The PC tests its own connection. A separate watchdog asks the main computer if it can see the PC, and restarts the program if it is stuck. If a PC stays disconnected too long, it locks and the player keeps the time.</dd></div>
+        <div><dt>The hard part</dt><dd>If the main computer is off, the watchdog must do nothing. If not, one server problem would restart the program on every PC.</dd></div>
+        <div><dt>Result</dt><dd>Released in version 1.5.2 on 22 December 2026, with new tests for each check.</dd></div>
+      </dl>
+    </article>
+    <article class="solved">
+      <h3>A switched-off PC kept using the player's time</h3>
+      <dl>
+        <div><dt>What I saw</dt><dd>When a PC lost power, the time on the dashboard kept falling. The player lost about 90 seconds.</dd></div>
+        <div><dt>Cause</dt><dd>The main computer waited 90 seconds before it decided that the PC was gone, and it kept counting while it waited.</dd></div>
+        <div><dt>Fix</dt><dd>The time stops at the last moment the PC answered. The player has 60 seconds to come back without logging in again. After that the session ends and the remaining time is saved.</dd></div>
+        <div><dt>Trade-off</dt><dd>A longer wait helps a player with a short network problem, but it keeps the account open on a dead PC. I chose 60 seconds, and the owner can change it.</dd></div>
+        <div><dt>Result</dt><dd>The waiting time is free for the player. Five tests cover a power cut, a short drop and logging out during the pause.</dd></div>
+      </dl>
+    </article>
+    <article class="solved">
+      <h3>A coin could be lost when the coin board restarted</h3>
+      <dl>
+        <div><dt>What I saw</dt><dd>A simulation of the coin board found this before any shop used the board. If the board restarted at the wrong moment, a coin that was already inserted was forgotten.</dd></div>
+        <div><dt>Cause</dt><dd>The board kept waiting coins only in memory that is erased when the power goes off.</dd></div>
+        <div><dt>Fix</dt><dd>The board now stores each coin until the main computer confirms that it is saved. Until then, it sends the coin again.</dd></div>
+        <div><dt>The hard part</dt><dd>Sending again can count one coin twice. So each coin has its own number, and the main computer accepts each number only once.</dd></div>
+        <div><dt>Result</dt><dd>Tests restart the simulated board while a coin is waiting, and repeat a coin on purpose. The coin is counted once.</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+<section class="case" id="tests">
+  <div class="wrap two">
+    <div>
+      <h2>883 of 883 tests passed</h2>
+      <p class="case-lead">Xeno PisoNet Manager 1.7.1, full run on 26 December 2026. It took about 4 minutes. Another 37 test files for the dashboard screens also passed.</p>
+      <h3 class="sub">What this report does not prove</h3>
+      <ul class="list">
+        <li>The run was on a Linux copy with a simulated coin board, not on a café PC.</li>
+        <li>Windows lock, real coins and cable problems need hands-on tests. I do those on my own PCs with a real coin slot before a branch gets a new version.</li>
+      </ul>
+    </div>
+    <dl class="bars"><div><dt>Server, settings and connections</dt><dd><i style="--n:1.000"></i>220</dd></div><div><dt>The program on each café PC</dt><dd><i style="--n:0.973"></i>214</dd></div><div><dt>Coins, bills and payments</dt><dd><i style="--n:0.950"></i>209</dd></div><div><dt>Accounts, saved time and rewards</dt><dd><i style="--n:0.682"></i>150</dd></div><div><dt>Updates, backups and database</dt><dd><i style="--n:0.409"></i>90</dd></div></dl>
+  </div>
+</section>
+<section class="case tint" id="code">
+  <div class="wrap">
+    <h2>Read some of my code</h2>
+    <p class="case-lead">XenoTech IP Monitor is public. The code guide lists what to read first, why I made each decision, what the 40 tests cover and the known limits. It takes about 10 minutes.</p>
+    <div class="actions code-links"><a class="btn btn-main" href="https://github.com/xeno014/xnetwork.monitoring/blob/main/docs/CODE_GUIDE.md" target="_blank" rel="noopener">Open the code guide</a><a class="btn btn-line" href="https://github.com/xeno014/xnetwork.monitoring/tree/main/tests" target="_blank" rel="noopener">See the tests</a></div>
+  </div>
+</section>
+
+<div class="zig" data-cables="orange,green,blue,brown" data-from="left" style="--above:var(--panel);--below:var(--rack)"></div>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Want to go deeper? Ask me.</h2>
+    <p class="about-end">I can explain the private parts in an interview or a business meeting.</p>
+    <div class="actions"><a class="btn btn-main" href="index.html#contact">Contact me</a><a class="btn btn-line" href="resume.html">Get my resume</a></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap foot"><p class="ai-note">Some projects on this site are LLM-assisted. I verify the code and every database myself.</p><p>Owen Lourd L. Ravina, Polomolok, South Cotabato</p><a href="index.html">Back to the portfolio</a></div></footer>
+<script src="js/lan.js"></script>
+</body>
+</html>

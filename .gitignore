@@ -6,3 +6,5 @@ node_modules/
 *.pdf
 *.docx
 resume/
+# The general resume has no phone number, photo, current employer or reference contacts
+!files/Owen-Ravina-Resume-General.pdf

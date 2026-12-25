@@ -1,0 +1,140 @@
+openapi: 3.1.0
+info:
+  title: Sample shop API
+  version: 1.0.0
+  description: >
+    A made-up example that shows how I design an API.
+    It is not the API of Xeno PisoNet Manager or any other product.
+servers:
+  - url: https://api.example.com/v1
+security:
+  - ownerToken: []
+paths:
+  /stations:
+    get:
+      operationId: listStations
+      summary: List the PCs in the shop
+      responses:
+        "200":
+          description: The PCs, sorted by name
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Station" }
+              example:
+                - { id: st_04, name: PC 4, status: in_use, secondsLeft: 1200 }
+                - { id: st_05, name: PC 5, status: free, secondsLeft: 0 }
+        "401": { $ref: "#/components/responses/NotSignedIn" }
+  /payments:
+    post:
+      operationId: addPayment
+      summary: Add a payment to a player's account
+      description: >
+        Send the same Idempotency-Key when you try again.
+        The server then returns the first result and does not add the time twice.
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: { type: string, minLength: 16, maxLength: 64 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NewPayment" }
+            example: { playerId: pl_18, amount: 15 }
+      responses:
+        "201":
+          description: The payment was saved and the time was added
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Payment" }
+              example: { id: pay_301, playerId: pl_18, amount: 15, secondsAdded: 4500, balanceSeconds: 5700 }
+        "200":
+          description: This key was used before. The first result is returned again
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Payment" }
+        "401": { $ref: "#/components/responses/NotSignedIn" }
+        "404":
+          description: There is no player with this ID
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example: { code: PLAYER_NOT_FOUND, message: There is no player with this ID. }
+        "422":
+          description: The amount is not valid
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example: { code: AMOUNT_INVALID, message: The amount must be a whole number from 1 to 1000. }
+  /players/{playerId}/time:
+    get:
+      operationId: getPlayerTime
+      summary: Read a player's saved time
+      parameters:
+        - name: playerId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: The saved time
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Balance" }
+              example: { playerId: pl_18, balanceSeconds: 5700 }
+        "401": { $ref: "#/components/responses/NotSignedIn" }
+        "404":
+          description: There is no player with this ID
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+components:
+  securitySchemes:
+    ownerToken: { type: http, scheme: bearer }
+  responses:
+    NotSignedIn:
+      description: The token is missing or not valid
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example: { code: NOT_SIGNED_IN, message: Sign in and try again. }
+  schemas:
+    Station:
+      type: object
+      required: [id, name, status, secondsLeft]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        status: { type: string, enum: [free, in_use, offline] }
+        secondsLeft: { type: integer, minimum: 0 }
+    NewPayment:
+      type: object
+      required: [playerId, amount]
+      additionalProperties: false
+      properties:
+        playerId: { type: string }
+        amount: { type: integer, minimum: 1, maximum: 1000, description: Whole pesos }
+    Payment:
+      type: object
+      required: [id, playerId, amount, secondsAdded, balanceSeconds]
+      properties:
+        id: { type: string }
+        playerId: { type: string }
+        amount: { type: integer }
+        secondsAdded: { type: integer, minimum: 0 }
+        balanceSeconds: { type: integer, minimum: 0 }
+    Balance:
+      type: object
+      required: [playerId, balanceSeconds]
+      properties:
+        playerId: { type: string }
+        balanceSeconds: { type: integer, minimum: 0 }
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string }
+        message: { type: string }

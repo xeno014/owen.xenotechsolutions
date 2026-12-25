@@ -44,12 +44,13 @@ The page shows that with a cable. Plug it in and see the result.
 - Keep the main page for projects and services. About and Resume have their own pages.
 - Say the status in words beside every light. Never rely on color alone.
 - Use sentence case, short words and real facts. Label every demo as a sample.
-- Never put the resume, its text or its PDFs in this repository. Visitors ask for it by email.
+- Only the general resume in `files/` may be public. It has no phone number, photo, current employer or reference contacts. The full versions never go in this repository: visitors ask for them by email.
 - Keep branch comments in the exact Bisaya words, with the English meaning below. Each comment is a bubble outlined by its own cable from the panel above. See `js/voices.js`.
 - Do not publish client names, employer names, IP addresses, keys or webhook links.
 - Say plainly that an LLM writes most of the code, and say what Owen does himself. The architecture and security are his. Never claim "coded alone".
 - Preview videos are short, have captions in the picture and never play by themselves. Only one plays at a time, because they have music. The Play button sits at the bottom right, away from the captions. Say when the data is a sample, and say that the picture is animated. The videos use the black, white and red XenoTech look, and that red stays inside them.
-- Show private systems as previews only: what they do, screenshots and a video. Do not publish how they work inside. Send questions to Owen.
+- Private systems: show what they do, plus the simplified versions on the engineering page that Owen approved. Never publish security, licensing, the coin messages, real table names or real API addresses. Send other questions to Owen.
+- Skill levels are Production, Project experience and Familiarity. Move a skill up only when Owen confirms it.
 - Keep test results separate from real use.
 - No numbers in front of headings, no glow, no gradients on backgrounds.
 

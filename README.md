@@ -16,7 +16,9 @@ IT and systems development by Owen Lourd L. Ravina, South Cotabato, Philippines:
 
 The code and technical details of my products are private. If you want to know more, [ask me](https://owen-xenotechsolutions.pages.dev/#contact).
 
-My resume is not in this repository. [Ask me for it](https://owen-xenotechsolutions.pages.dev/resume).
+Hiring? [Download my general resume](https://owen-xenotechsolutions.pages.dev/resume), or ask for one made for your job.
+
+Reviewing my work? Start with [how my systems are built and tested](https://owen-xenotechsolutions.pages.dev/engineering): a simplified architecture and database, a [sample API](docs/sample-api.yaml), a test report and three problems I solved.
 
 ## Change this site
 
@@ -28,7 +30,8 @@ Plain HTML, CSS and JavaScript. There is no build step: open `index.html` to vie
 | Text and projects | `index.html` |
 | PisoNet preview | `pisonet.html` |
 | Preview videos and covers | `video/` and `js/video.js` |
-| Resume request form | `resume.html` and `js/request.js` |
+| Engineering page | `engineering.html` and `docs/sample-api.yaml` |
+| Resume page | `resume.html`, `js/request.js` and `files/` |
 | Colors and layout | `css/style.css` |
 | Light and dark mode | `js/theme.js` and `css/style.css` |
 | Design rules | `DESIGN.md` |
